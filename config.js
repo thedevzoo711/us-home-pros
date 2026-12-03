@@ -1,9 +1,12 @@
-// ===== US Home Pros — site settings (edit these values) =====
-// PHONE: the tracking number from your pay-per-call network (Ringba etc.)
+// ===== US Home Pros — site settings =====
+// Tracking numbers per service (from the pay-per-call network). "default" is used on pages without their own number.
 window.SITE_CONFIG = {
-  phoneDisplay: "(800) 000-0000",   // shown on the page
-  phoneDial: "+18000000000",        // used in the tel: link
-  pixelId: ""                       // Meta Pixel ID, added after Pixel terms are accepted
+  numbers: {
+    "hvac":          { display: "(839) 895-9989", dial: "+18398959989" },
+    "plumbing":      { display: "(839) 234-1634", dial: "+18392341634" },
+    "default":       { display: "(839) 895-9989", dial: "+18398959989" }
+  },
+  pixelId: ""   // Meta Pixel ID, added later
 };
 
 (function () {
@@ -18,11 +21,12 @@ window.SITE_CONFIG = {
     fbq('track', 'PageView');
   }
   function fill() {
-    document.querySelectorAll('[data-phone]').forEach(function (el) { el.textContent = c.phoneDisplay; });
+    var service = document.body.getAttribute('data-service') || 'default';
+    var n = c.numbers[service] || c.numbers["default"];
+    document.querySelectorAll('[data-phone]').forEach(function (el) { el.textContent = n.display; });
     document.querySelectorAll('a[data-call]').forEach(function (a) {
-      a.setAttribute('href', 'tel:' + c.phoneDial);
+      a.setAttribute('href', 'tel:' + n.dial);
       a.addEventListener('click', function () {
-        var service = document.body.getAttribute('data-service') || 'home services';
         if (window.fbq) fbq('track', 'Contact', { content_category: service });
       });
     });

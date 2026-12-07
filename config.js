@@ -1,12 +1,16 @@
 // ===== US Home Pros — site settings =====
-// Tracking numbers per service (from the pay-per-call network). "default" is used on pages without their own number.
+// One tracking number per service (from the pay-per-call network).
+// A page or button uses the number of its own service only. A service with no
+// number here shows "Call line opening soon" instead of borrowing another number.
 window.SITE_CONFIG = {
   numbers: {
-    "hvac":          { display: "(839) 895-9989", dial: "+18398959989" },
-    "plumbing":      { display: "(839) 234-1634", dial: "+18392341634" },
-    "default":       { display: "(839) 895-9989", dial: "+18398959989" }
+    "hvac":     { display: "(839) 895-9989", dial: "+18398959989" },
+    "plumbing": { display: "(839) 234-1634", dial: "+18392341634" }
+    // "bath-remodel": { display: "(xxx) xxx-xxxx", dial: "+1xxxxxxxxxx" },
+    // "roofing":      { display: "(xxx) xxx-xxxx", dial: "+1xxxxxxxxxx" },
+    // "pest-control": { display: "(xxx) xxx-xxxx", dial: "+1xxxxxxxxxx" }
   },
-  pixelId: ""   // Meta Pixel ID, added later
+  pixelId: "" // Meta Pixel ID, added later
 };
 
 (function () {
@@ -20,11 +24,25 @@ window.SITE_CONFIG = {
     fbq('init', c.pixelId);
     fbq('track', 'PageView');
   }
+  // Service for an element: nearest data-num on the element or a parent, else the page's data-service.
+  function serviceOf(el) {
+    var holder = el.closest('[data-num]');
+    if (holder) return holder.getAttribute('data-num');
+    return document.body.getAttribute('data-service') || '';
+  }
   function fill() {
-    var service = document.body.getAttribute('data-service') || 'default';
-    var n = c.numbers[service] || c.numbers["default"];
-    document.querySelectorAll('[data-phone]').forEach(function (el) { el.textContent = n.display; });
+    document.querySelectorAll('[data-phone]').forEach(function (el) {
+      var n = c.numbers[serviceOf(el)];
+      el.textContent = n ? n.display : 'Call line opening soon';
+    });
     document.querySelectorAll('a[data-call]').forEach(function (a) {
+      var service = serviceOf(a);
+      var n = c.numbers[service];
+      if (!n) {
+        a.removeAttribute('href');
+        a.classList.add('soon');
+        return;
+      }
       a.setAttribute('href', 'tel:' + n.dial);
       a.addEventListener('click', function () {
         if (window.fbq) fbq('track', 'Contact', { content_category: service });

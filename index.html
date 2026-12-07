@@ -4,14 +4,26 @@
 <title>US Home Pros – Connect With Trusted Local Home Service Pros</title>
 <meta name="description" content="Free referral service connecting homeowners with independent local bath remodeling, HVAC, plumbing, roofing and pest control providers.">
 <link rel="canonical" href="/">
-<meta property="og:title" content="US Home Pros – Connect With Trusted Local Home Service Pros"><meta property="og:description" content="Free referral service connecting homeowners with independent local roofing, HVAC, plumbing and pest control providers.">
+<meta property="og:title" content="US Home Pros – Connect With Trusted Local Home Service Pros"><meta property="og:description" content="Free referral service connecting homeowners with independent local heating, plumbing and home service providers.">
 <link rel="icon" href="data:image/svg+xml,<svg viewBox='-110 -105 220 185' aria-hidden='true'><path fill='%23F59E0B' d='M-100-10L0-95 100-10 80-10 0-72-80-10Z'/><rect x='45' y='-80' width='18' height='40' fill='%23F59E0B'/><path fill='%23F59E0B' d='M-62-18L0-66 62-18 62 70-62 70Z'/><path d='M-28 18L-6 40 32-2' stroke='%230B2545' stroke-width='16' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="stylesheet" href="/styles.css">
+<style>
+.cta-pair{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-pair .cta .lbl{display:block;font-size:14px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;opacity:.85}
+a.soon{opacity:.6;pointer-events:none}
+.sticky-pair{position:fixed;left:0;right:0;bottom:0;display:none;z-index:50}
+.sticky-pair a{flex:1;text-align:center;padding:14px 6px;font-weight:800;color:#0B2545;background:#F59E0B;text-decoration:none;font-size:15px}
+.sticky-pair a+a{border-left:2px solid #0B2545}
+@media (max-width:760px){.sticky-pair{display:flex}body{padding-bottom:56px}}
+</style>
 <script src="/config.js"></script>
 </head><body data-service="home services"><header><div class="wrap"><a class="logo" href="/"><svg viewBox="-110 -105 220 185" aria-hidden="true"><path fill="#F59E0B" d="M-100-10L0-95 100-10 80-10 0-72-80-10Z"/><rect x="45" y="-80" width="18" height="40" fill="#F59E0B"/><path fill="#F59E0B" d="M-62-18L0-66 62-18 62 70-62 70Z"/><path d="M-28 18L-6 40 32-2" stroke="#0B2545" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>US HOME <b>PROS</b></span></a>
-<a class="hdr-call" data-call href="#">📞 <span data-phone></span></a></div></header>
-<section class="hero"><div class="wrap"><h1>Trusted Local Home Pros – One Call Away</h1><p class="sub">Bath remodeling, heating & cooling, plumbing, roofing and pest control. Call now to get connected with an independent local provider in your area.</p>
-<a class="cta" data-call href="#"><span class="big">📞 <span data-phone></span></span><span class="small">Tap to call – get connected with a local pro</span></a>
+<a class="hdr-call" href="#call">📞 Call a Local Pro</a></div></header>
+<section class="hero" id="call"><div class="wrap"><h1>Trusted Local Home Pros – One Call Away</h1><p class="sub">Bath remodeling, heating & cooling, plumbing, roofing and pest control. Call now to get connected with an independent local provider in your area.</p>
+<div class="cta-pair">
+<a class="cta" data-call data-num="hvac" href="#"><span class="lbl">🔥 Heating &amp; AC</span><span class="big">📞 <span data-phone></span></span><span class="small">Tap to call – local heating pro</span></a>
+<a class="cta" data-call data-num="plumbing" href="#"><span class="lbl">🚰 Plumbing</span><span class="big">📞 <span data-phone></span></span><span class="small">Tap to call – local plumber</span></a>
+</div>
 <p class="note">Free estimate • No obligation • Talk to a real person</p><div class="badges"><span>Bath Remodel</span><span>HVAC</span><span>Plumbing</span><span>Roofing</span><span>Pest Control</span></div></div></section>
 <section><div class="wrap"><h2>What Do You Need Help With?</h2><p class="lead">Choose a service or just call – we'll point you to the right local provider.</p><div class="grid"><a class="card" href="/bath-remodel"><div class="icon">🛁</div><h3>Bath Remodel</h3><p>Tub-to-shower conversions and walk-in showers? Get connected with a local pro.</p></a><a class="card" href="/roofing"><div class="icon">🏠</div><h3>Roofing</h3><p>Leaks, storm or hail damage, missing shingles? Get connected with a local pro.</p></a><a class="card" href="/hvac"><div class="icon">❄️</div><h3>HVAC</h3><p>AC not cooling or heater not working? Get connected with a local pro.</p></a><a class="card" href="/plumbing"><div class="icon">🚰</div><h3>Plumbing</h3><p>Leaking pipe, clogged drain or no hot water? Get connected with a local pro.</p></a><a class="card" href="/pest-control"><div class="icon">🐜</div><h3>Pest Control</h3><p>Seeing pests at home? Get connected with a local pro.</p></a></div></div></section>
 <section class="alt"><div class="wrap"><h2>How It Works</h2><p class="lead">Getting help is simple. One call is all it takes.</p>
@@ -20,10 +32,13 @@
 <div class="card"><h3>Get connected</h3><p>We connect you with an independent, local service provider who covers your area.</p></div>
 <div class="card"><h3>Get your estimate</h3><p>Discuss your project, schedule a visit and get a free, no-obligation estimate from the provider.</p></div>
 </div></div></section>
-<section class="faq"><div class="wrap"><h2>Common Questions</h2><p class="lead">Quick answers before you call.</p><details><summary>Is calling free?</summary><p>Yes. Calling us is free and there is no obligation. You only pay the service provider if you choose to hire them, at a price you agree on directly with them.</p></details><details><summary>Who will do the work?</summary><p>An independent, local service provider in your area. US Home Pros is a referral service and does not perform any work itself.</p></details><details><summary>Are you available in my area?</summary><p>We work with providers across many parts of the United States, but availability varies by location. When you call, we will check coverage for your ZIP code.</p></details></div></section>
+<section class="faq"><div class="wrap"><h2>Common Questions</h2><p class="lead">Quick answers before you call.</p><details><summary>Is calling free?</summary><p>Yes. Calling us is free and there is no obligation. You only pay the service provider if you choose to hire them, at a price you agree on directly with them.</p></details><details><summary>Who will do the work?</summary><p>An independent, local service provider in your area. US Home Pros is a referral service and does not perform any work itself.</p></details><details><summary>Are you available in my area?</summary><p>We work with providers across many parts of the United States, but availability varies by location. When you call, we will check coverage for your ZIP code.</p></details><details><summary>When can I call?</summary><p>Our call lines are open Monday to Sunday, 9:00 AM – 7:00 PM Eastern Time.</p></details></div></section>
 <section class="band"><div class="wrap"><h2>Get Connected With a Local Pro Today</h2><p>Call now – it's free and there's no obligation.</p>
-<a class="cta" data-call href="#"><span class="big">📞 <span data-phone></span></span><span class="small">Free • No obligation</span></a></div></section>
+<div class="cta-pair">
+<a class="cta" data-call data-num="hvac" href="#"><span class="lbl">🔥 Heating &amp; AC</span><span class="big">📞 <span data-phone></span></span><span class="small">Free • No obligation</span></a>
+<a class="cta" data-call data-num="plumbing" href="#"><span class="lbl">🚰 Plumbing</span><span class="big">📞 <span data-phone></span></span><span class="small">Free • No obligation</span></a>
+</div></div></section>
 <footer><div class="wrap"><p class="disc">US Home Pros is a free referral service. We are not a contractor and do not perform any home services ourselves. When you call, you will be connected with an independent, third-party service provider in your area, who may pay us a referral fee. Providers set their own prices, availability, licensing and warranties; please confirm details directly with the provider. Service is not available in all areas. Calls may be recorded for quality and training purposes. Free estimates are offered at the discretion of the provider.</p>
 <nav><a href="/">Home</a><a href="/roofing">Roofing</a><a href="/bath-remodel">Bath Remodel</a><a href="/hvac">HVAC</a><a href="/plumbing">Plumbing</a><a href="/pest-control">Pest Control</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a></nav>
 <p class="copy">© <span id="year"></span> US Home Pros. All rights reserved.</p></div></footer>
-<a class="sticky-call" data-call href="#">📞 Call Now – <span data-phone></span></a></body></html>
+<div class="sticky-pair"><a data-call data-num="hvac" href="#">🔥 Heating/AC</a><a data-call data-num="plumbing" href="#">🚰 Plumbing</a></div></body></html>
